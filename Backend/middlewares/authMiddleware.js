@@ -1,20 +1,22 @@
 import jwt from "jsonwebtoken"
 import Config from "../config/index.js"
+import { getToken } from "../utils/getToken.js"
 
 export default function (req, res, next) {
   if (req.method === "OPTIONS") {
-    next()
+    return next()
   }
+
+  const token = getToken(req)
+  if (!token) {
+    return res.status(403).json({ message: "Пользователь не авторизован" })
+  }
+
   try {
-    const token = req.headers.authorization.split(" ")[1]
-    if (!token) {
-      return res.status(403).json({ message: "Пользователь не авторизован" })
-    }
-    const decodedData = jwt.verify(token, Config.secret)
-    req.user = decodedData
-    next()
+    req.user = jwt.verify(token, Config.secret)
+    return next()
   } catch (e) {
-    console.log(e)
+    console.log("Ошибка авторизации:", e.message)
     return res.status(403).json({ message: "Пользователь не авторизован" })
   }
 }

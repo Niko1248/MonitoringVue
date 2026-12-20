@@ -6,6 +6,7 @@ import System from "../schemas/System.js"
 const arduinoList = {}
 
 async function readPinInfo(arduino) {
+ 
   // Адрес ардуины
   const arduinoURL = Object.values(arduino)
   // Подразделение ардуины

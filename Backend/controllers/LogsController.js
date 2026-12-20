@@ -45,7 +45,27 @@ class LogsController {
         const formattedLogs = formatDate(logs)
         return res.json(formattedLogs)
       } else if (checkSubunit === "ЦС (СУС)") {
-        const logs = await Logs.find({ subunit: { $in: ["ЦС (СУС)", "Колибри", "Брус", "Пеликан", "Унция"] } })
+        const logs = await Logs.find({ subunit: { $in: ["Брус", "Пеликан", "Унция_ВЧ", "Унция_TT", "Колибри_TT", "Колибри_TT_A", "Колибри_TT_B", "Колибри_ВЧ", "ЦС (СУС)"] } })
+        const formattedLogs = formatDate(logs)
+        return res.json(formattedLogs)
+      } else if (checkSubunit === "ДУС Колибри") {
+        const logs = await Logs.find({ subunit: { $in: ["Колибри_TT_B", "Колибри_TT_A", "Колибри_ВЧ", "Колибри_TT"] } })
+        const formattedLogs = formatDate(logs)
+        return res.json(formattedLogs)
+      } else if (checkSubunit === "Колибри_TT") {
+        const logs = await Logs.find({ subunit: { $in: ["Колибри_TT_B", "Колибри_TT_A", "Колибри_TT"] } })
+        const formattedLogs = formatDate(logs)
+        return res.json(formattedLogs)
+      } else if (checkSubunit === "ДУС Унция") {
+        const logs = await Logs.find({ subunit: { $in: ["Унция_ВЧ", "Унция_TT"] } })
+        const formattedLogs = formatDate(logs)
+        return res.json(formattedLogs)
+      } else if (checkSubunit === "Унция_ТТ") {
+        const logs = await Logs.find({ subunit: { $in: ["Унция_ТТ"] } })
+        const formattedLogs = formatDate(logs)
+        return res.json(formattedLogs)
+      } else if (checkSubunit === "Унция_ВЧ") {
+        const logs = await Logs.find({ subunit: { $in: ["Унция_ВЧ"] } })
         const formattedLogs = formatDate(logs)
         return res.json(formattedLogs)
       } else {

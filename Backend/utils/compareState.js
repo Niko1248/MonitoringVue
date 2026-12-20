@@ -7,7 +7,6 @@ function compareState(newStateSystems) {
   newStateSystems.forEach((newState) => {
     // Ищем индекс старого состояния пина
     const oldStateIndex = oldStateSystems.findIndex((state) => state.pin === newState.pin)
-
     if (oldStateIndex !== -1) {
       // Если нашли старое состояние
       let oldState = oldStateSystems[oldStateIndex]

@@ -19,7 +19,22 @@ class SystemService {
       const systems = await System.find()
       return systems
     } else if (checkSubunit === "ЦС (СУС)") {
-      const systems = await System.find({ subunit: { $in: ["Колибри", "Брус", "Пеликан", "Унция"] } })
+      const systems = await System.find({ subunit: { $in: ["Брус", "Пеликан", "Унция_ВЧ", "Унция_ТТ", "Колибри_TT_A", "Колибри_TT_B", "Колибри_ВЧ", "ЦС (СУС)"] } })
+      return systems
+    } else if (checkSubunit === "ДУС Колибри") {
+      const systems = await System.find({ subunit: { $in: ["Колибри_TT_A", "Колибри_TT_B", "Колибри_ВЧ"] } })
+      return systems
+    } else if (checkSubunit === "Колибри_TT") {
+      const systems = await System.find({ subunit: { $in: ["Колибри_TT_A", "Колибри_TT_B"] } })
+      return systems
+    } else if (checkSubunit === "ДУС Унция") {
+      const systems = await System.find({ subunit: { $in: ["Унция_ВЧ", "Унция_ТТ"] } })
+      return systems
+    } else if (checkSubunit === "Унция_ТТ") {
+      const systems = await System.find({ subunit: { $in: ["Унция_ТТ"] } })
+      return systems
+    } else if (checkSubunit === "Унция_ВЧ") {
+      const systems = await System.find({ subunit: { $in: ["Унция_ВЧ"] } })
       return systems
     } else {
       const systems = await System.find({ subunit: `${checkSubunit}` })
@@ -31,7 +46,7 @@ class SystemService {
     if (!id) {
       throw new Error("Не указан ID")
     }
-    const system = await System.findById(number)
+    const system = await System.findById(id)
     return system
   }
 
